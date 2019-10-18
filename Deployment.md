@@ -14,7 +14,7 @@ rabbit-server:
   restart: always
 ```
 `docker-compose -f docker-compose-server.yml up -d`
-### How to Upgrade to latest version
+### How to Upgrade to the latest version
 1. `docker pull ihciah/rabbit`
 2. `docker-compose -f docker-compose-server.yml up -d` 
 
@@ -46,9 +46,9 @@ rabbit-client:
   restart: always
 ```
 `docker-compose -f docker-compose-client.yml up -d`
-### How to Upgrade to latest version
+### How to Upgrade to the latest version
 1. `docker pull ihciah/rabbit`
-2. `docker-compose -f docker-compose-server.yml up -d` 
+2. `docker-compose -f docker-compose-client.yml up -d` 
 
 ## Using release binary
 Download form [releases](https://github.com/ihciah/rabbit-tcp/releases)
