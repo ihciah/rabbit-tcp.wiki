@@ -14,6 +14,9 @@ rabbit-server:
   restart: always
 ```
 `docker-compose -f docker-compose-server.yml up -d`
+### How to Upgrade to latest version
+1. `docker pull ihciah/rabbit`
+2. `docker-compose -f docker-compose-server.yml up -d` 
 
 ## Using release binary
 Download form [releases](https://github.com/ihciah/rabbit-tcp/releases)
@@ -43,6 +46,9 @@ rabbit-client:
   restart: always
 ```
 `docker-compose -f docker-compose-client.yml up -d`
+### How to Upgrade to latest version
+1. `docker pull ihciah/rabbit`
+2. `docker-compose -f docker-compose-server.yml up -d` 
 
 ## Using release binary
 Download form [releases](https://github.com/ihciah/rabbit-tcp/releases)
@@ -53,7 +59,7 @@ Download form [releases](https://github.com/ihciah/rabbit-tcp/releases)
 `go get github.com/ihciah/rabbit-tcp/cmd/rabbit.go`
 
 ## Using plugin
-Note that this deployment method is for ShadowSocks only(including its derivative projects that support SIP003).
+Note that this deployment method is for ShadowSocks client only(including its derivative projects that support [SIP003](https://shadowsocks.org/en/spec/Plugin.html)).
 
 Download from [rabbit-plugin releases](https://github.com/ihciah/rabbit-plugin/releases)
 
@@ -63,7 +69,7 @@ Fill in ShadowSocks client configuration(Take ShadowSocks Windows as an example)
 - Password: ShadowSocks password
 - Encryption: ShadowSocks Encryption
 - Plugin Program: The binary filename(without .exe)
-- Plugin Options: serviceAddr=SHADOWSOCKS_ADDR;password=RABBIT_PASSWORD;tunnelN=4
+- Plugin Options: `serviceAddr=SHADOWSOCKS_ADDR;password=RABBIT_PASSWORD;tunnelN=4`
   - SHADOWSOCKS_ADDR is ShadowSocks server address(ip:port or domain:port), for example: 10.10.10.10:443
   - RABBIT_PASSWORD is Rabbit TCP password
   - Modify tunnelN to change count of physical connections
